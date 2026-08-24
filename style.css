@@ -1,0 +1,554 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #12070c;
+    color: white;
+    font-family: "Poppins", sans-serif;
+    overflow-x: hidden;
+}
+
+
+/* TELAS */
+
+.tela {
+    min-height: 100vh;
+    width: 100%;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px 20px;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.tela.ativa {
+    display: flex;
+    animation: aparecer 1s ease;
+}
+
+
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* FUNDO */
+
+.tela::before {
+    content: "";
+
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    background: rgba(170, 25, 65, 0.20);
+
+    filter: blur(120px);
+
+    border-radius: 50%;
+
+    top: -200px;
+    left: -200px;
+}
+
+
+.tela::after {
+    content: "";
+
+    position: absolute;
+
+    width: 400px;
+    height: 400px;
+
+    background: rgba(255, 70, 120, 0.12);
+
+    filter: blur(100px);
+
+    border-radius: 50%;
+
+    bottom: -200px;
+    right: -200px;
+}
+
+
+/* CONTEÚDO */
+
+.conteudo {
+    width: 100%;
+    max-width: 850px;
+
+    text-align: center;
+
+    position: relative;
+    z-index: 2;
+}
+
+.inicial {
+    max-width: 700px;
+}
+
+
+/* CORAÇÃO */
+
+.coracao {
+    font-size: 80px;
+
+    animation: pulsar 1.5s infinite;
+}
+
+
+@keyframes pulsar {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+
+}
+
+
+/* TEXTOS */
+
+.pequeno {
+    color: #e8a8b8;
+
+    font-size: 15px;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 20px;
+}
+
+
+h1 {
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: clamp(70px, 14vw, 150px);
+
+    font-weight: 600;
+
+    line-height: 0.9;
+}
+
+
+.subtitulo {
+    margin-top: 30px;
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 30px;
+
+    color: #f5dce3;
+}
+
+
+h2 {
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: clamp(35px, 6vw, 60px);
+
+    margin: 15px 0;
+}
+
+
+.descricao {
+    max-width: 600px;
+
+    margin: 0 auto 30px;
+
+    color: #d5bfc6;
+
+    line-height: 1.8;
+}
+
+
+/* BOTÕES */
+
+.botao {
+    margin-top: 35px;
+
+    border: none;
+
+    background:
+        linear-gradient(
+            135deg,
+            #b91d4d,
+            #e34878
+        );
+
+    color: white;
+
+    padding: 16px 30px;
+
+    border-radius: 50px;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    box-shadow:
+        0 10px 30px
+        rgba(200, 30, 80, 0.25);
+}
+
+
+.botao:hover {
+    transform:
+        translateY(-4px)
+        scale(1.03);
+
+    box-shadow:
+        0 15px 35px
+        rgba(220, 40, 90, 0.4);
+}
+
+
+/* CONTADOR */
+
+.numero {
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 120px;
+
+    color: #e34878;
+
+    line-height: 1;
+}
+
+
+.desde {
+    color: #e8a8b8;
+
+    margin-top: 35px;
+
+    margin-bottom: 15px;
+}
+
+
+.contador {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 15px;
+
+    max-width: 650px;
+
+    margin: auto;
+}
+
+
+.tempo {
+    padding: 25px 10px;
+
+    background:
+        rgba(255, 255, 255, 0.05);
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.10);
+
+    border-radius: 20px;
+
+    backdrop-filter: blur(10px);
+}
+
+
+.tempo span {
+    display: block;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 50px;
+
+    font-weight: 600;
+}
+
+
+.tempo small {
+    color: #cdaeba;
+}
+
+
+.data {
+    margin-top: 20px;
+
+    color: #98737e;
+
+    font-size: 13px;
+}
+
+
+/* MENSAGEM */
+
+.mensagem {
+    max-width: 750px;
+}
+
+
+.titulo-secao {
+    color: #e34878;
+
+    text-transform: uppercase;
+
+    letter-spacing: 4px;
+
+    font-size: 13px;
+}
+
+
+.pequeno-coracao {
+    font-size: 45px;
+
+    margin-bottom: 10px;
+}
+
+
+.texto-amor {
+    margin: 35px auto;
+
+    max-width: 700px;
+
+    text-align: left;
+}
+
+
+.texto-amor p {
+    color: #e7d5db;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 25px;
+
+    line-height: 1.7;
+
+    margin-bottom: 25px;
+}
+
+
+/* FOTO ÚNICA */
+
+.foto-container {
+    width: 100%;
+
+    max-width: 550px;
+
+    margin: 40px auto;
+
+    padding: 10px;
+
+    border-radius: 28px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.12),
+            rgba(255,255,255,0.03)
+        );
+
+    box-shadow:
+        0 25px 60px
+        rgba(0,0,0,0.45);
+}
+
+
+.foto-unica {
+    display: block;
+
+    width: 100%;
+
+    max-height: 650px;
+
+    object-fit: cover;
+
+    border-radius: 20px;
+
+    transition: 0.5s;
+
+    animation:
+        fotoEntrar 1s ease;
+}
+
+
+.foto-unica:hover {
+    transform: scale(1.02);
+}
+
+
+@keyframes fotoEntrar {
+
+    from {
+        opacity: 0;
+
+        transform:
+            scale(0.9)
+            translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            scale(1)
+            translateY(0);
+    }
+
+}
+
+
+/* FINAL */
+
+.final {
+    max-width: 850px;
+}
+
+
+.final h1 {
+    font-size:
+        clamp(55px, 12vw, 120px);
+
+    color: #e34878;
+}
+
+
+.final h2 {
+    font-size:
+        clamp(30px, 6vw, 65px);
+}
+
+
+.final h3 {
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size:
+        clamp(40px, 7vw, 80px);
+}
+
+
+.final-texto {
+    max-width: 600px;
+
+    margin: 35px auto;
+
+    color: #d8c1c8;
+
+    line-height: 1.8;
+}
+
+
+.assinatura {
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 25px;
+
+    color: #e8a8b8;
+
+    margin-top: 40px;
+}
+
+
+.chuva-coracoes {
+    font-size: 35px;
+
+    letter-spacing: 20px;
+
+    margin-bottom: 30px;
+
+    animation:
+        flutuar 2s infinite
+        ease-in-out;
+}
+
+
+@keyframes flutuar {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(-10px);
+    }
+
+}
+
+
+/* CELULAR */
+
+@media (max-width: 650px) {
+
+    .tela {
+        padding: 35px 18px;
+    }
+
+    .contador {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .tempo span {
+        font-size: 40px;
+    }
+
+    .texto-amor p {
+        font-size: 22px;
+    }
+
+    .foto-container {
+        max-width: 100%;
+    }
+
+}
+
+
+@media (max-width: 400px) {
+
+    .texto-amor p {
+        font-size: 20px;
+    }
+
+}
